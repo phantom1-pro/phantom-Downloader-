@@ -44,7 +44,7 @@
 - Fair-use safeguards and exact priority-speed policy remain to be designed.
 
 ## 6. Payments
-Planned methods: PayPal, Mobile Money/MoMo, Airtel Money, bank transfer, Western Union.
+Configured payment instructions in the desktop UI: Airtel Money Rwanda `0735941430`; MTN MoMo Rwanda `0790577820`; PayPal receiver account must be configured securely on the server. Bank transfer and Western Union remain planned.
 - Provider and country availability must be validated before launch.
 - Bank transfer and Western Union may require manual reconciliation.
 - Never activate Premium from an uploaded receipt alone.
