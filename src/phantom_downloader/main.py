@@ -161,7 +161,7 @@ class PhantomWindow(QMainWindow):
 
         nav = QHBoxLayout()
         self.pages = QStackedWidget()
-        for index, name in enumerate(("Home Dashboard", "Browser", "Download Manager")):
+        for index, name in enumerate(("Home Dashboard", "Browser", "Download Manager", "Payments")):
             button = QPushButton(name)
             button.clicked.connect(lambda checked=False, i=index: self.pages.setCurrentIndex(i))
             nav.addWidget(button)
