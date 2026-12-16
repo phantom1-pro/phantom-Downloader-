@@ -1,4 +1,4 @@
-name: Windows build check
+name: Windows build and package
 
 on:
   push:
@@ -7,13 +7,14 @@ on:
   workflow_dispatch:
 
 jobs:
-  smoke:
+  windows:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
@@ -22,3 +23,26 @@ jobs:
         run: python -m compileall -q src
       - name: Run tests
         run: pytest -q
+      - name: Build Windows executable
+        run: >
+          pyinstaller --noconfirm --clean --windowed
+          --name "PHANTOM-DOWNLOADER-4"
+          --collect-all PySide6
+          --collect-all shiboken6
+          --hidden-import PySide6.QtWebEngineCore
+          --hidden-import PySide6.QtWebEngineWidgets
+          src/phantom_downloader/main.py
+      - name: Include release notes
+        shell: pwsh
+        run: |
+          Copy-Item README.md dist/PHANTOM-DOWNLOADER-4/
+          if (Test-Path docs/MASTER_SPEC.md) {
+            Copy-Item docs/MASTER_SPEC.md dist/PHANTOM-DOWNLOADER-4/
+          }
+      - name: Upload Windows executable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PHANTOM-DOWNLOADER-4-Windows
+          path: dist/PHANTOM-DOWNLOADER-4/
+          if-no-files-found: error
+          retention-days: 14
