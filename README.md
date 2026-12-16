@@ -13,7 +13,7 @@ Initial development scaffold. Features in the product specification are planned;
 - Free users see bottom banner ads on Home Dashboard, Browser, and Download Manager. Premium users see no banner ads.
 - Premium plans: $0.58 weekly, $2.50 monthly, $30 yearly; automatic renewal with user cancellation.
 - Premium benefits: no ads, unlimited downloads, no size cap, priority speed, full browser and manager access.
-- Payment methods planned: PayPal, Mobile Money/MoMo, Airtel Money, bank transfer, Western Union. Availability depends on country and provider approval.
+- Payment instructions currently displayed in the app: Airtel Money Rwanda `0735941430`; MTN MoMo Rwanda `0790577820`; PayPal receiver must be configured securely on the server. These details do not provide automatic payment confirmation.
 - Guest and registered accounts; email verification, password reset, 2FA, profile, admin dashboard, and secure guest-to-account migration.
 - Initial interface languages: English, French, Kinyarwanda.
 - Free-first cloud development. No paid service may be enabled without explicit owner approval.
