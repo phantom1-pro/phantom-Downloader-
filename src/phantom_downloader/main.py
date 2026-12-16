@@ -15,6 +15,8 @@ from PySide6.QtCore import Qt, QUrl
 from PySide6.QtGui import QAction
 from PySide6.QtWebEngineCore import QWebEngineDownloadRequest, QWebEngineProfile
 from PySide6.QtWebEngineWidgets import QWebEngineView
+from .payments import get_payment_methods
+
 from PySide6.QtWidgets import (
     QApplication, QFileDialog, QHBoxLayout, QHeaderView, QLabel, QLineEdit,
     QMainWindow, QMessageBox, QPushButton, QProgressBar, QStackedWidget,
@@ -170,6 +172,7 @@ class PhantomWindow(QMainWindow):
         self.pages.addWidget(self.build_home())
         self.pages.addWidget(self.build_browser())
         self.pages.addWidget(self.build_downloads())
+        self.pages.addWidget(self.build_payments())
         layout.addWidget(self.pages, 1)
 
         # Placeholder only: a real ad provider is not connected yet.
@@ -254,6 +257,21 @@ class PhantomWindow(QMainWindow):
         self.download_table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
         self.download_table.horizontalHeader().setSectionResizeMode(3, QHeaderView.ResizeMode.ResizeToContents)
         box.addWidget(self.download_table, 1)
+        return page
+
+    def build_payments(self) -> QWidget:
+        page = QWidget()
+        box = QVBoxLayout(page)
+        box.addWidget(self.page_title("Premium Payments"))
+        box.addWidget(QLabel("Airtel Money Rwanda: 0735941430"))
+        box.addWidget(QLabel("MTN MoMo Rwanda: 0790577820"))
+        paypal = next(method for method in get_payment_methods() if method.key == "paypal")
+        box.addWidget(QLabel(f"PayPal receiver: {paypal.receiver}"))
+        box.addWidget(QLabel(
+            "Payment verification and automatic Premium activation are not connected yet. "
+            "Do not treat a receipt or screenshot as confirmation."
+        ))
+        box.addStretch(1)
         return page
 
     def navigate(self) -> None:
