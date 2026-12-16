@@ -3,6 +3,7 @@
 These details are display-only. Do not grant Premium based on client input or
 a screenshot/receipt. A trusted server must verify provider events first.
 """
+import os
 from dataclasses import dataclass
 
 
@@ -22,7 +23,10 @@ PAYMENT_METHODS = (
         "paypal",
         "PayPal",
         "International",
-        "Configure the merchant receiver on the secure payment server",
+        os.environ.get(
+            "PHANTOM_PAYPAL_RECEIVER_EMAIL",
+            "PayPal receiver will appear after secure configuration",
+        ),
     ),
 )
 
