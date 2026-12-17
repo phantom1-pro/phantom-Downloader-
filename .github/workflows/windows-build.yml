@@ -27,6 +27,8 @@ jobs:
         run: >
           pyinstaller --noconfirm --clean --windowed
           --name "PHANTOM-DOWNLOADER-4"
+          --paths src
+          --hidden-import phantom_downloader.payments
           --collect-all PySide6
           --collect-all shiboken6
           --hidden-import PySide6.QtWebEngineCore
