@@ -15,10 +15,7 @@ from PySide6.QtCore import Qt, QUrl
 from PySide6.QtGui import QAction
 from PySide6.QtWebEngineCore import QWebEngineDownloadRequest, QWebEngineProfile
 from PySide6.QtWebEngineWidgets import QWebEngineView
-try:
-    from .payments import get_payment_methods
-except ImportError:  # PyInstaller executes this file as the application entry point.
-    from payments import get_payment_methods
+from phantom_downloader.payments import get_payment_methods
 
 from PySide6.QtWidgets import (
     QApplication, QFileDialog, QHBoxLayout, QHeaderView, QLabel, QLineEdit,
