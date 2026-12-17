@@ -33,4 +33,17 @@ PAYMENT_METHODS = (
 
 def get_payment_methods() -> tuple[PaymentMethod, ...]:
     """Return configured payment instructions; not proof of payment."""
-    return PAYMENT_METHODS
+    receiver = os.environ.get(
+        "PHANTOM_PAYPAL_RECEIVER_EMAIL",
+        "PayPal receiver will appear after secure configuration",
+    ).strip()
+    return tuple(
+        PaymentMethod(
+            method.key,
+            method.display_name,
+            method.country,
+            receiver if method.key == "paypal" else method.receiver,
+            method.automatic_verification,
+        )
+        for method in PAYMENT_METHODS
+    )
